@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generateur Icones Watch Tycoon</title></head>
+<body style="background:#1a1a2e;color:white;font-family:sans-serif;padding:40px;text-align:center;">
+<h1>Générateur d'icônes Watch Tycoon</h1>
+<p>Clic droit sur chaque image → "Enregistrer l'image sous" pour télécharger</p>
+<h2>192x192</h2>
+<canvas id="c192" width="192" height="192" style="border:1px solid #555;border-radius:20px;"></canvas>
+<h2>512x512</h2>
+<canvas id="c512" width="512" height="512" style="border:1px solid #555;border-radius:40px;"></canvas>
+<script>
+function drawIcon(canvas) {
+  const ctx = canvas.getContext('2d');
+  const s = canvas.width;
+  const r = s * 0.15;
+  
+  // Background gradient
+  const bg = ctx.createRadialGradient(s*0.3, s*0.3, 0, s*0.5, s*0.5, s*0.7);
+  bg.addColorStop(0, '#1e3a5f');
+  bg.addColorStop(1, '#0f172a');
+  ctx.fillStyle = bg;
+  ctx.beginPath();
+  ctx.roundRect(0, 0, s, s, r);
+  ctx.fill();
+  
+  const cx = s/2, cy = s/2;
+  const wr = s * 0.35;
+  
+  // Watch case
+  ctx.beginPath();
+  ctx.arc(cx, cy, wr, 0, Math.PI*2);
+  ctx.fillStyle = '#94a3b8';
+  ctx.fill();
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = s*0.02;
+  ctx.stroke();
+  
+  // Crown
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillRect(cx + wr - s*0.01, cy - s*0.04, s*0.06, s*0.08);
+  
+  // Dial
+  const dr = wr * 0.82;
+  ctx.beginPath();
+  ctx.arc(cx, cy, dr, 0, Math.PI*2);
+  ctx.fillStyle = '#1a1a2e';
+  ctx.fill();
+  
+  // Hour indices
+  for (let i = 0; i < 12; i++) {
+    const angle = (i * 30 - 90) * Math.PI / 180;
+    const inner = dr * 0.78;
+    const outer = dr * 0.92;
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(angle)*inner, cy + Math.sin(angle)*inner);
+    ctx.lineTo(cx + Math.cos(angle)*outer, cy + Math.sin(angle)*outer);
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = i%3===0 ? s*0.015 : s*0.008;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  }
+  
+  // Hour hand (10:10)
+  const ha = (310-90) * Math.PI/180;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + Math.cos(ha)*dr*0.5, cy + Math.sin(ha)*dr*0.5);
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = s*0.025;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+  
+  // Minute hand
+  const ma = (60-90) * Math.PI/180;
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(cx + Math.cos(ma)*dr*0.72, cy + Math.sin(ma)*dr*0.72);
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = s*0.018;
+  ctx.stroke();
+  
+  // Second hand
+  const sa = (180-90) * Math.PI/180;
+  ctx.beginPath();
+  ctx.moveTo(cx - Math.cos(sa)*dr*0.15, cy - Math.sin(sa)*dr*0.15);
+  ctx.lineTo(cx + Math.cos(sa)*dr*0.75, cy + Math.sin(sa)*dr*0.75);
+  ctx.strokeStyle = '#ef4444';
+  ctx.lineWidth = s*0.008;
+  ctx.stroke();
+  
+  // Center
+  ctx.beginPath();
+  ctx.arc(cx, cy, s*0.02, 0, Math.PI*2);
+  ctx.fillStyle = '#f59e0b';
+  ctx.fill();
+  
+  // Text
+  ctx.fillStyle = '#f59e0b';
+  ctx.font = `bold ${s*0.06}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('WATCH', cx, cy - dr*0.35);
+  ctx.font = `${s*0.035}px sans-serif`;
+  ctx.fillStyle = '#94a3b8';
+  ctx.fillText('TYCOON', cx, cy - dr*0.2);
+}
+drawIcon(document.getElementById('c192'));
+drawIcon(document.getElementById('c512'));
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.pnpm-store/
+*.backup
+.DS_Store
+.env
+.env.local
+pnpm-lock.yaml
+package-lock.json
